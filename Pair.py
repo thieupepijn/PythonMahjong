@@ -26,5 +26,8 @@ class Pair:
                  if index2 > index1 and Pair.IsPair(tile1, tile2):
                      pair = Pair(tile1, tile2)
                      pairs.append(pair)
-                     return pairs
+                     Tiles.pop(index2)
+                     Tiles.pop(index1)
+                     index1 = 0
+                     index2 = 0
          return pairs

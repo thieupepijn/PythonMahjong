@@ -14,6 +14,8 @@ class Suits(Enum):
     Craks = 2
     Bams = 3
     
+    def __lt__(self, other):
+        return self.name < other.name
     
 
 class Tile:
@@ -21,6 +23,12 @@ class Tile:
             def __init__(self, suit, number):
                  self.suit = suit
                  self.number = number
+                 
+            def __lt__(self, other):
+                if (self.suit == other.suit):
+                    return self.number < other.number  
+                else:
+                    return self.suit < other.suit
                  
             def ToText(self):
                 return self.suit.name.ljust(LONGESTSUITNAMELENGTH + 1) + str(self.number)
