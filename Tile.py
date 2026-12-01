@@ -20,5 +20,16 @@ class Tile:
             def WriteFull(self):
                 
                 print(self.suit.name.ljust(LONGESTSUITNAMELENGTH + 1) + str(self.number))
+                
+            @staticmethod
+            def AllTiles():
+                allTiles = []
+                
+                for number in range(1, 13):
+                    allTiles.append(Tile(Suits.Dots, number))
+                    allTiles.append(Tile(Suits.Bams, number))
+                    allTiles.append(Tile(Suits.Craks, number))
+                return allTiles
+                
 
     
