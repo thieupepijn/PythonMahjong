@@ -2,6 +2,7 @@
 # Main.py
 
 from Tile import Tile
+from Pair import Pair
 
 
 allTiles = Tile.AllTiles()
@@ -11,3 +12,8 @@ allTiles = Tile.AllTiles()
 
 hand = Tile.DealHand(allTiles)
 Tile.WriteTilesFull(hand)
+print("")
+pairs = Pair.FindPairs(hand)
+
+if len(pairs) > 0:
+    pairs[0].Write();

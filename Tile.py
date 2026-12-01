@@ -21,10 +21,12 @@ class Tile:
             def __init__(self, suit, number):
                  self.suit = suit
                  self.number = number
+                 
+            def ToText(self):
+                return self.suit.name.ljust(LONGESTSUITNAMELENGTH + 1) + str(self.number)
                 
-            def WriteFull(self):
-                
-                print(self.suit.name.ljust(LONGESTSUITNAMELENGTH + 1) + str(self.number))
+            def WriteFull(self):     
+                print(self.ToText())
                 
             @staticmethod
             def AllTiles():
