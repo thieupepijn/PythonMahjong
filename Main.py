@@ -1,11 +1,13 @@
 
 # Main.py
 
-from Tile import Suits
 from Tile import Tile
 
 
 allTiles = Tile.AllTiles()
 
-for tile in allTiles:
-    tile.WriteFull()
+#for tile in allTiles:
+#    tile.WriteFull()
+
+hand = Tile.DealHand(allTiles)
+Tile.WriteTilesFull(hand)

@@ -1,8 +1,13 @@
 # Tile.py
 
 from enum import Enum
+from random import randrange
+
+
 
 LONGESTSUITNAMELENGTH = 5
+NUMBEROFTILESPERSUIT = 13
+HANDSIZE = 13
 
 class Suits(Enum):
     Dots = 1
@@ -25,11 +30,32 @@ class Tile:
             def AllTiles():
                 allTiles = []
                 
-                for number in range(1, 13):
+                for number in range(1, NUMBEROFTILESPERSUIT + 1):
                     allTiles.append(Tile(Suits.Dots, number))
                     allTiles.append(Tile(Suits.Bams, number))
                     allTiles.append(Tile(Suits.Craks, number))
                 return allTiles
+                
+        
+            @staticmethod
+            def DealHand(Tiles):
+             hand = []
+             for counter in range(1, HANDSIZE):
+                 index = randrange(len(Tiles))
+                 tile = Tiles[index]
+                 hand.append(tile)
+             return hand
+         
+            @staticmethod
+            def WriteTilesFull(Tiles):
+                for tile in Tiles:
+                    tile.WriteFull()
+                    
+           
+                            
+                                           
+                                
+                    
                 
 
     
