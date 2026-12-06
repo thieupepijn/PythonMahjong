@@ -8,7 +8,7 @@ class Chow:
         self.Tile3 = tile3
         
     def Write(self):
-        print("Chow: ", self.Tile1.ToText(), " ", self.Tile2.ToText() + " " + self.Tile3.ToText())
+        print("Chow: ", self.Tile1.ToText(False), self.Tile2.ToText(False), self.Tile3.ToText(False))
         return
         
     @staticmethod
@@ -19,20 +19,25 @@ class Chow:
             return False
         
     @staticmethod
+    def FindChow(Tiles):
+        for index1, tile1 in enumerate(Tiles):
+            for index2, tile2 in enumerate(Tiles):
+                for index3, tile3 in enumerate(Tiles):
+                    if index2 > index1 and index3 > index2 and Chow.IsChow(tile1, tile2, tile3):
+                        chow = Chow(tile1, tile2, tile3)
+                        Tiles.pop(index3)
+                        Tiles.pop(index2)
+                        Tiles.pop(index1)
+                        return chow
+        return None
+                    
+       
+        
+    @staticmethod
     def FindChows(Tiles):
          chows = []
-         for index1, tile1 in enumerate(Tiles):
-             for index2, tile2 in enumerate(Tiles):
-                 for index3, tile3 in enumerate(Tiles):
-                     if index2 > index1 and index3 > index2 and Chow.IsChow(tile1, tile2, tile3):
-                         chow = Chow(tile1, tile2, tile3)
-                         chows.append(chow)
-                         Tiles.pop(index3)
-                         Tiles.pop(index2)
-                         Tiles.pop(index1)
-                         index1 = 0
-                         index2 = 0
-                         index3 = 0
+         while (chow := Chow.FindChow(Tiles)) is not None:
+             chows.append(chow)
          return chows
 
 

@@ -8,7 +8,7 @@ class Pung:
         self.Tile3 = tile3
         
     def Write(self):
-        print("Pung: ", self.Tile1.ToText(), " ", self.Tile2.ToText() + " " + self.Tile3.ToText())
+        print("Pung: ", self.Tile1.ToText(False), self.Tile2.ToText(False), self.Tile3.ToText(False))
         return
         
     @staticmethod
@@ -19,19 +19,23 @@ class Pung:
             return False
         
     @staticmethod
+    def FindPung(Tiles):
+        for index1, tile1 in enumerate(Tiles):
+            for index2, tile2 in enumerate(Tiles):
+                for index3, tile3 in enumerate(Tiles):
+                      if index2 > index1 and index3 > index2 and Pung.IsPung(tile1, tile2, tile3):
+                          pung = Pung(tile1, tile2, tile3)
+                          Tiles.pop(index3)
+                          Tiles.pop(index2)
+                          Tiles.pop(index1)
+                          return pung
+        
+    @staticmethod
     def FindPungs(Tiles):
          pungs = []
-         for index1, tile1 in enumerate(Tiles):
-             for index2, tile2 in enumerate(Tiles):
-                 for index3, tile3 in enumerate(Tiles):
-                     if index2 > index1 and index3 > index2 and Pung.IsPung(tile1, tile2, tile3):
-                         pung = Pung(tile1, tile2, tile3)
-                         pungs.append(pung)
-                         Tiles.pop(index3)
-                         Tiles.pop(index2)
-                         Tiles.pop(index1)
-                         index1 = 0
-                         index2 = 0
-                         index3 = 0
+         while (pung := Pung.FindPung(Tiles)) is not None:
+             pungs.append(pung)
          return pungs
+
+         
 

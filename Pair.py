@@ -8,7 +8,7 @@ class Pair:
         
         
     def Write(self):
-        print("Pair: ", self.Tile1.ToText(), " ", self.Tile2.ToText())
+        print("Pair: ", self.Tile1.ToText(False), self.Tile2.ToText(False))
         return
         
     @staticmethod
@@ -18,16 +18,20 @@ class Pair:
         else:
             return False;
         
+    
     @staticmethod
-    def FindPairs(Tiles):
-         pairs = []
+    def FindPair(Tiles):
          for index1, tile1 in enumerate(Tiles):
              for index2, tile2 in enumerate(Tiles):
                  if index2 > index1 and Pair.IsPair(tile1, tile2):
                      pair = Pair(tile1, tile2)
-                     pairs.append(pair)
                      Tiles.pop(index2)
                      Tiles.pop(index1)
-                     index1 = 0
-                     index2 = 0
+                     return pair
+        
+    @staticmethod
+    def FindPairs(Tiles):
+         pairs = []
+         while (pair := Pair.FindPair(Tiles)) is not None:
+            pairs.append(pair)
          return pairs

@@ -5,9 +5,12 @@ from Tile import Tile
 from Pair import Pair
 from Pung import Pung
 from Chow import Chow
+from Mahjong import Mahjong
 
 
 allTiles = Tile.AllTiles()
+
+#maj = Mahjong.IsMahjong(hand);
 
 
 hand = sorted(Tile.DealHand(allTiles))
@@ -24,17 +27,16 @@ pairs = Pair.FindPairs(hand)
 if len(pungs) > 0:
     for pung in pungs:
         pung.Write()
-        
-print("")
+   
 
 if len(chows) > 0:
     for chow in chows: 
         chow.Write()
-            
-print("")
+    
 
 if len(pairs) > 0:
     for pair in pairs:
         pair.Write()
         
+
 print(len(originalhand))

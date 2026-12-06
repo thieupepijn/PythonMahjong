@@ -7,7 +7,7 @@ from random import randrange
 
 LONGESTSUITNAMELENGTH = 5
 NUMBEROFTILESPERSUIT = 13
-HANDSIZE = 13
+HANDSIZE = 14
 
 class Suits(Enum):
     Dots = 1
@@ -30,8 +30,11 @@ class Tile:
                 else:
                     return self.suit < other.suit
                  
-            def ToText(self):
-                return self.suit.name.ljust(LONGESTSUITNAMELENGTH + 1) + str(self.number)
+            def ToText(self, lineout = True):
+                if lineout:
+                    return self.suit.name.ljust(LONGESTSUITNAMELENGTH + 1) + str(self.number)
+                else:
+                    return self.suit.name+ str(self.number) 
                 
             def WriteFull(self):     
                 print(self.ToText())
