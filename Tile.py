@@ -6,7 +6,8 @@ from random import randrange
 
 
 LONGESTSUITNAMELENGTH = 5
-NUMBEROFTILESPERSUIT = 13
+NUMBEROFTILESPERSUIT = 9
+NUMBEROFCOPIESPERTILE = 4
 HANDSIZE = 14
 
 class Suits(Enum):
@@ -41,23 +42,23 @@ class Tile:
                 
             @staticmethod
             def AllTiles():
-                allTiles = []
-                
-                for number in range(1, NUMBEROFTILESPERSUIT + 1):
-                    allTiles.append(Tile(Suits.Dots, number))
-                    allTiles.append(Tile(Suits.Bams, number))
-                    allTiles.append(Tile(Suits.Craks, number))
+                allTiles = []   
+                for kopie in range(4):
+                    for number in range(1, NUMBEROFTILESPERSUIT + 1):
+                        allTiles.append(Tile(Suits.Dots, number))
+                        allTiles.append(Tile(Suits.Bams, number))
+                        allTiles.append(Tile(Suits.Craks, number))
                 return allTiles
                 
         
             @staticmethod
             def DealHand(Tiles):
-             hand = []
-             for counter in range(1, HANDSIZE):
-                 index = randrange(len(Tiles))
-                 tile = Tiles[index]
-                 hand.append(tile)
-             return hand
+               hand = []
+               for _ in range(HANDSIZE):
+                   index = randrange(len(Tiles))
+                   tile = Tiles.pop(index)
+                   hand.append(tile)
+               return hand
          
             @staticmethod
             def WriteTilesFull(Tiles):

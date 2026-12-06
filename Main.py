@@ -10,6 +10,7 @@ from Mahjong import Mahjong
 
 allTiles = Tile.AllTiles()
 
+
 #maj = Mahjong.IsMahjong(hand);
 
 
@@ -38,5 +39,4 @@ if len(pairs) > 0:
     for pair in pairs:
         pair.Write()
         
-
-print(len(originalhand))
+        
