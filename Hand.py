@@ -32,6 +32,11 @@ class Hand:
             for pair in self.Pairs:
                 pair.Write()
         
+    def IsMahjong(self):
+       if (len(self.Pungs) + len(self.Chows) > 3) and (len(self.Pairs) == 1):
+           return True
+       else :
+           return False
     
     
     

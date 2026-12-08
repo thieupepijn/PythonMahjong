@@ -8,18 +8,15 @@ table = Table()
 
 hand = Hand(table.DealHandTiles())
 hand.WriteHand()
+print("")
 hand.WriteCombinations()
+print("")
 
+if hand.IsMahjong():
+    print('Mahjong')
+else:
+    print('No Mahjong')
 
-
-#mahjong = Mahjong.IsMahjong(hand.copy());
-
-
-#print("")
-
-#pungs = Pung.FindPungs(hand)
-#chows = Chow.FindChows(hand)
-#pairs = Pair.FindPairs(hand)
 
 
         
