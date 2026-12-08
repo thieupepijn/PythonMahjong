@@ -2,20 +2,21 @@
 # Main.py
 
 from Tile import Tile
+from Table import Table
 from Pair import Pair
 from Pung import Pung
 from Chow import Chow
 from Mahjong import Mahjong
 
-
-allTiles = Tile.AllTiles()
-
-
-#maj = Mahjong.IsMahjong(hand);
+table = Table()
 
 
-hand = sorted(Tile.DealHand(allTiles))
+
+hand = sorted(table.DealHand())
 originalhand = hand.copy()
+
+
+mahjong = Mahjong.IsMahjong(hand.copy());
 
 Tile.WriteTilesFull(hand)
 print("")
@@ -38,5 +39,7 @@ if len(chows) > 0:
 if len(pairs) > 0:
     for pair in pairs:
         pair.Write()
+        
+
         
         
