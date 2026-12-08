@@ -18,10 +18,9 @@ class Table:
                 self.AllTiles.append(Tile(Suits.Bams, number))
                 self.AllTiles.append(Tile(Suits.Craks, number))
         
-    def DealHand(self):
+    def DealHandTiles(self):
        hand = []
        for _ in range(HANDSIZE):
-           bb = len(self.AllTiles)
            index = randrange(len(self.AllTiles))
            tile = self.AllTiles.pop(index)
            hand.append(tile)
