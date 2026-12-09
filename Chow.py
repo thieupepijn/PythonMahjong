@@ -7,6 +7,9 @@ class Chow:
         self.Tile2 = tile2
         self.Tile3 = tile3
         
+    def __lt__(self, other):
+        return self.Tile1 < other.Tile1
+        
     def Write(self):
         print("Chow: ", self.Tile1.ToText(False), self.Tile2.ToText(False), self.Tile3.ToText(False))
         return

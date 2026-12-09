@@ -10,9 +10,9 @@ class Hand:
     def __init__(self, tiles):
         self.TilesInHand = sorted(tiles)
         self.TilesForCombinationCalculations =  tiles;
-        self.Pungs = Pung.FindPungs(self.TilesForCombinationCalculations)
-        self.Chows = Chow.FindChows(self.TilesForCombinationCalculations)
-        self.Pairs = Pair.FindPairs(self.TilesForCombinationCalculations)
+        self.Pungs = sorted(Pung.FindPungs(self.TilesForCombinationCalculations))
+        self.Chows = sorted(Chow.FindChows(self.TilesForCombinationCalculations))
+        self.Pairs = sorted(Pair.FindPairs(self.TilesForCombinationCalculations))
         
     def WriteHand(self):
         Tile.WriteTilesFull(self.TilesInHand)

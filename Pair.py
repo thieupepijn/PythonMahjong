@@ -6,6 +6,9 @@ class Pair:
         self.Tile1 = tile1
         self.Tile2 = tile2
         
+    def __lt__(self, other):
+        return self.Tile1 < other.Tile1
+        
         
     def Write(self):
         print("Pair: ", self.Tile1.ToText(False), self.Tile2.ToText(False))
