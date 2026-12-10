@@ -19,7 +19,18 @@ else:
  
 hand.AskDiscardQuestion()    
  
-#print(hand.TilesInHand[0].abbrevation)
+discardedTileAbbrevation = input(": ")
+
+discardedtile = next((tile for tile in hand.TilesInHand if tile.abbrevation == discardedTileAbbrevation), None)
+if discardedtile != None:
+    print(discardedtile.ToText(False) + ' discarded')
+else:
+    print('Invalid tile given')
+        
+
+
+#print(discardedTileAbbrevation)
+
 
 
 
