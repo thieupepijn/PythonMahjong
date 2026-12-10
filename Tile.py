@@ -20,6 +20,7 @@ class Tile:
             def __init__(self, suit, number):
                  self.suit = suit
                  self.number = number
+                 self.abbrevation = self.suit.name[0] + str(number)
                  
             def __lt__(self, other):
                 if (self.suit == other.suit):

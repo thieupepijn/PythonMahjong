@@ -16,6 +16,10 @@ if hand.IsMahjong():
     print('Mahjong')
 else:
     print('No Mahjong')
+ 
+hand.AskDiscardQuestion()    
+ 
+#print(hand.TilesInHand[0].abbrevation)
 
 
 

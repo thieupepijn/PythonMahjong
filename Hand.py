@@ -31,6 +31,17 @@ class Hand:
         if len(self.Pairs) > 0:
             for pair in self.Pairs:
                 pair.Write()
+                
+    def AskDiscardQuestion(self):
+        questionstart = 'Which tile do you want to discard: '
+        abbrevations = []
+        for tile in self.TilesInHand:
+            abbrevations.append(tile.abbrevation)
+        if len(abbrevations) > 1:
+            print(questionstart + ', '.join(abbrevations[:-1]) + ' or ' + abbrevations[-1] + ' ? ')
+        else:
+            print(questionstart + 'abbrevations[0]' + ' ? ') #shouldn't happen
+    
         
     def IsMahjong(self):
        if (len(self.Pungs) + len(self.Chows) > 3) and (len(self.Pairs) == 1):
