@@ -3,6 +3,8 @@ from Pair import Pair
 from Pung import Pung
 from Chow import Chow
 from Tile import Tile
+import bisect 
+import copy
 
 class Hand:
     
@@ -41,6 +43,16 @@ class Hand:
             print(questionstart + ', '.join(abbrevations[:-1]) + ' or ' + abbrevations[-1] + ' ? ')
         else:
             print(questionstart + 'abbrevations[0]' + ' ? ') #shouldn't happen
+            
+    def DiscardTile(self, Tile):
+        self.TilesInHand.remove(Tile)
+        
+    def AddTile(self, Tile):
+        bisect.insort(self.TilesInHand, Tile)
+        self.TilesForCombinationCalculations = copy.deepcopy(self.TilesInHand)
+        self.Pungs = sorted(Pung.FindPungs(self.TilesForCombinationCalculations))
+        self.Chows = sorted(Chow.FindChows(self.TilesForCombinationCalculations))
+        self.Pairs = sorted(Pair.FindPairs(self.TilesForCombinationCalculations))
     
         
     def IsMahjong(self):

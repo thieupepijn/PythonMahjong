@@ -25,4 +25,9 @@ class Table:
            tile = self.AllTiles.pop(index)
            hand.append(tile)
        return hand
+   
+    def DealHandTile(self):
+        index = randrange(len(self.AllTiles))
+        tile = self.AllTiles.pop(index)
+        return tile   
 

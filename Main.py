@@ -7,29 +7,47 @@ table = Table()
 
 
 hand = Hand(table.DealHandTiles())
-hand.WriteHand()
-print("")
-hand.WriteCombinations()
-print("")
+
+while not hand.IsMahjong():
+
+    hand.WriteHand()
+    print("")
+    hand.WriteCombinations()
+    print("")
+
+
+    discardedTile = None
+    while discardedTile is None:
+        hand.AskDiscardQuestion()    
+        discardedTileAbbrevation = input(": ")
+        discardedtile = next((tile for tile in hand.TilesInHand if tile.abbrevation == discardedTileAbbrevation), None)
+        if discardedtile != None:
+            hand.DiscardTile(discardedtile)       
+            hand.AddTile(table.DealHandTile())
+            print(discardedtile.ToText(False) + ' discarded')
+            print()
+            break
+        else:
+            print('Invalid tile given')
+            
+    
+    
+    
+            
+   
+        
 
 if hand.IsMahjong():
     print('Mahjong')
 else:
-    print('No Mahjong')
- 
-hand.AskDiscardQuestion()    
- 
-discardedTileAbbrevation = input(": ")
-
-discardedtile = next((tile for tile in hand.TilesInHand if tile.abbrevation == discardedTileAbbrevation), None)
-if discardedtile != None:
-    print(discardedtile.ToText(False) + ' discarded')
-else:
-    print('Invalid tile given')
+    print('No Mahjong')   
         
 
-
 #print(discardedTileAbbrevation)
+
+
+
+ 
 
 
 
