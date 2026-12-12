@@ -7,8 +7,12 @@ table = Table()
 
 
 hand = Hand(table.DealHandTiles())
+turncounter = 1
 
 while not hand.IsMahjong():
+    
+    print("TURN: "  + str(turncounter) + ", TILES STILL ON TABLE: " + str(len(table.AllTiles)))
+    print("")
 
     hand.WriteHand()
     print("")
@@ -29,13 +33,10 @@ while not hand.IsMahjong():
             break
         else:
             print('Invalid tile given')
+    turncounter += 1
             
     
     
-    
-            
-   
-        
 
 if hand.IsMahjong():
     print('Mahjong')
