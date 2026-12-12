@@ -11,14 +11,15 @@ turncounter = 1
 
 while not hand.IsMahjong():
     
+    if len(table.AllTiles) == 0:
+        break
+    
     print("TURN: "  + str(turncounter) + ", TILES STILL ON TABLE: " + str(len(table.AllTiles)))
     print("")
-
     hand.WriteHand()
     print("")
     hand.WriteCombinations()
-    print("")
-
+   
 
     discardedTile = None
     while discardedTile is None:
@@ -36,15 +37,20 @@ while not hand.IsMahjong():
     turncounter += 1
             
     
-    
+print("TURN: "  + str(turncounter) + ", TILES STILL ON TABLE: " + str(len(table.AllTiles)))
+print("")
+hand.WriteHand()
+print("")
+hand.WriteCombinations()
+print("")
 
 if hand.IsMahjong():
     print('Mahjong')
-else:
-    print('No Mahjong')   
+elif len(table.AllTiles) == 0:
+    print('Table run out of tiles')   
+else: 
+    print('What happened ?')
         
-
-#print(discardedTileAbbrevation)
 
 
 

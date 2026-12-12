@@ -12,7 +12,7 @@ class Table:
     
     def __init__(self):   
         self.AllTiles = []
-        for kopie in range(4):
+        for kopie in range(NUMBEROFCOPIESPERTILE):
             for number in range(1, NUMBEROFTILESPERSUIT + 1):
                 self.AllTiles.append(Tile(Suits.Dots, number))
                 self.AllTiles.append(Tile(Suits.Bams, number))

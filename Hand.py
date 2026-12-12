@@ -11,7 +11,7 @@ class Hand:
     
     def __init__(self, tiles):
         self.TilesInHand = sorted(tiles)
-        self.TilesForCombinationCalculations =  tiles;
+        self.TilesForCombinationCalculations =  copy.deepcopy(tiles);
         self.Pungs = sorted(Pung.FindPungs(self.TilesForCombinationCalculations))
         self.Chows = sorted(Chow.FindChows(self.TilesForCombinationCalculations))
         self.Pairs = sorted(Pair.FindPairs(self.TilesForCombinationCalculations))
