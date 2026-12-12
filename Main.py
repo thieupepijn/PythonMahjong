@@ -20,7 +20,7 @@ while not hand.IsMahjong():
     while discardedTile is None:
         hand.AskDiscardQuestion()    
         discardedTileAbbrevation = input(": ")
-        discardedtile = next((tile for tile in hand.TilesInHand if tile.abbrevation == discardedTileAbbrevation), None)
+        discardedtile = next((tile for tile in hand.TilesInHand if tile.abbrevation.casefold() == discardedTileAbbrevation.casefold()), None)
         if discardedtile != None:
             hand.DiscardTile(discardedtile)       
             hand.AddTile(table.DealHandTile())
